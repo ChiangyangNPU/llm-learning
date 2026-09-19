@@ -8,6 +8,7 @@
 llm-learning/
 ├── README.md                        ← 你在这里：工程总览
 ├── roadmap.md                       ← 完整学习路线（含 Mermaid 图）
+├── LICENSE                          ← MIT 许可证（覆盖本工程原创内容）
 ├── stage-0-llm-basics/README.md     ← 阶段 0：LLM 基础补课（穿插进行）
 ├── stage-1-first-look/              ← 阶段一：先用透一个 Agent，建立体感
 │   ├── README.md                      任务清单与自测标准
@@ -56,3 +57,7 @@ llm-learning/
 - **官方文档存档**（`references/`）：从 Anthropic 官网抓取并转成 Markdown，正文完整保留，配图已下载到 `references/assets/` 本地引用，可离线阅读。每篇头部标注了原文链接、发布日期、抓取日期与时效性提示——**协议/生态类内容（尤其 MCP）演进很快，细节以官方最新文档为准**。
 - **我的笔记**（`notes/`）：对应 `references/` 每篇的中文要点笔记，是费曼复述的底稿；每篇末尾的「我的思考 / 实践记录」随学习进度持续补充。
 - 所有资料在 `papers/README.md` 和 `roadmap.md` 中都标注了「属于哪个阶段」，按需取用即可。
+
+## 许可证
+
+本工程的原创内容（学习路线、阶段指引、笔记等）以 [MIT License](LICENSE) 发布。`papers/` 中的论文 PDF 与 `references/` 中的官方文档存档著作权归原作者/机构所有，此处仅作个人学习用途的本地存档，不适用上述许可。
