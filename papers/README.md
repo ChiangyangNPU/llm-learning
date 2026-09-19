@@ -19,8 +19,8 @@ flowchart TD
 | 1 | Attention Is All You Need | 2017 / NeurIPS | 阶段 0 | ✅ 已下载 |
 | 2 | Chain-of-Thought Prompting Elicits Reasoning | 2022 / NeurIPS | 阶段 0 | ✅ 已下载 |
 | 3 | OpenAI: A Practical Guide to Building Agents | 2025 / OpenAI 官方 | 阶段 1 | ✅ 已下载 |
-| 4 | ReAct: Synergizing Reasoning and Acting | 2022 / ICLR 2023 | 阶段 2/3 | ⚠️ 需自取（见文末） |
-| 5 | Toolformer: Language Models Can Teach Themselves to Use Tools | 2023 / Meta AI | 阶段 3 | ⚠️ 需自取（见文末） |
+| 4 | ReAct: Synergizing Reasoning and Acting | 2022 / ICLR 2023 | 阶段 2/3 | ✅ 已下载 |
+| 5 | Toolformer: Language Models Can Teach Themselves to Use Tools | 2023 / Meta AI | 阶段 3 | ✅ 已下载 |
 | 6 | Reflexion: Language Agents with Verbal Reinforcement Learning | 2023 / NeurIPS | 阶段 3 | ✅ 已下载 |
 
 ---
@@ -39,11 +39,11 @@ Transformer 架构的开山之作，今天所有 LLM 的地基。**重点读**�
 
 OpenAI 官方的工程指南，从产品视角讲：什么时候该上 Agent、单 Agent 与多 Agent 的编排模式、工具设计、防护栏（guardrails）。与 Anthropic 那篇（`../references/anthropic-building-effective-agents.md`）对照着读，看两家对「workflow vs agent」「何时该用框架」的共识与分歧，比单独读任何一篇收获都大。
 
-### 4. ReAct: Synergizing Reasoning and Acting in Language Models（Yao et al., 2022）⚠️
+### 4. ReAct: Synergizing Reasoning and Acting in Language Models（Yao et al., 2022）
 
 **Agent 领域被引用最多的论文**，现代 Agent 的直接范式来源。核心思想：让模型交替生成「思考轨迹（reasoning trace）」和「行动（action）」，行动的结果返回给模型再决定下一步。今天所有 coding agent（包括 ZCode）的「调用工具 → 观察结果 → 再决策」循环就是 ReAct。**重点读**：图 1（对比 Act-only / Reason-only / ReAct 三种模式的实际行为）和第 2 节的 prompt 格式。配套官方代码：github.com/ysymyth/ReAct（正是阶段二手写练习的参考实现）。
 
-### 5. Toolformer（Schick et al., Meta AI, 2023）⚠️
+### 5. Toolformer（Schick et al., Meta AI, 2023）
 
 回答「模型怎么学会用工具」：通过对语料自监督地插入 API 调用示例（先采样、再筛选能降低损失函数的调用），模型无需人工标注就学会了何时调用计算器/搜索/翻译。**重点读**：第 2 节方法流程（sampling → filtering → fine-tuning 三步）。它在工程上已被 function calling 取代，但「工具使用的本质是插入文本」这个视角仍然深刻。
 
@@ -53,14 +53,12 @@ OpenAI 官方的工程指南，从产品视角讲：什么时候该上 Agent、�
 
 ---
 
-## ⚠️ 两篇未下载论文的获取方式
+## 论文来源
 
-ReAct（arXiv:2210.03629）与 Toolformer（arXiv:2302.04761）仅托管在 arXiv 与 OpenReview，当前网络无法直连。获取方式任选其一：
+全部 6 篇已本地化到本目录，无需再自行下载：
 
-```bash
-# 有代理环境时：
-curl -L https://arxiv.org/pdf/2210.03629 -o ReAct_2210.03629.pdf
-curl -L https://arxiv.org/pdf/2302.04761 -o Toolformer_2302.04761.pdf
-```
-
-或浏览器访问 `arxiv.org/abs/2210.03629`、`arxiv.org/abs/2302.04761` 下载后放入本目录。已下载 PDF 的官方来源：NeurIPS proceedings（papers.nips.cc）与 OpenAI CDN。
+| 来源 | 论文 |
+|---|---|
+| NeurIPS proceedings（papers.nips.cc） | Attention Is All You Need、Chain-of-Thought、Reflexion |
+| arXiv | ReAct（arXiv:2210.03629）、Toolformer（arXiv:2302.04761），2026-09-19 下载 |
+| OpenAI 官方 CDN | A Practical Guide to Building Agents |

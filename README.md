@@ -48,7 +48,7 @@ llm-learning/
 
 ## 资料说明
 
-- **论文 PDF**（`papers/`）：Attention、Chain-of-Thought、Reflexion 三篇来自 NeurIPS 官方 proceedings；OpenAI 的《A Practical Guide to Building Agents》来自 OpenAI 官方 CDN。ReAct 和 Toolformer 两篇仅托管在 arXiv / OpenReview，当前网络环境无法直连，导读清单里附了获取方式。
+- **论文 PDF**（`papers/`）：六篇全部本地化——Attention、Chain-of-Thought、Reflexion 来自 NeurIPS 官方 proceedings；ReAct、Toolformer 来自 arXiv；OpenAI 的《A Practical Guide to Building Agents》来自 OpenAI 官方 CDN。
 - **官方文档存档**（`references/`）：从 Anthropic 官网抓取并转成 Markdown，正文完整保留，配图已下载到 `references/assets/` 本地引用，可离线阅读。每篇头部标注了原文链接、发布日期、抓取日期与时效性提示——**协议/生态类内容（尤其 MCP）演进很快，细节以官方最新文档为准**。
 - **我的笔记**（`notes/`）：对应 `references/` 每篇的中文要点笔记，是费曼复述的底稿；每篇末尾的「我的思考 / 实践记录」随学习进度持续补充。
 - 所有资料在 `papers/README.md` 和 `roadmap.md` 中都标注了「属于哪个阶段」，按需取用即可。
