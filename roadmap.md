@@ -101,8 +101,8 @@ mindmap
 | 上下文工程 | [Anthropic《Effective Context Engineering》](references/anthropic-effective-context-engineering.md) | — |
 | 工具设计 | [Anthropic《Writing Effective Tools》](references/anthropic-writing-effective-tools.md) | — |
 | Agent 范式 | — | ReAct（阶段 2/3，导读见 `papers/README.md`）、Reflexion（PDF 已下载） |
-| 评测 | — | Anthropic 官方文档《Define success criteria and build evaluations》（链接见 stage-3） |
-| 多 Agent 编排 | — | [Anthropic《How we built our multi-agent research system》](https://www.anthropic.com/engineering/built-multi-agent-research-system)、OpenAI 指南编排章节 |
+| 评测 | [Anthropic《Define success criteria and build evaluations》](references/anthropic-define-success-criteria.md) | Reflexion（PDF 已下载） |
+| 多 Agent 编排 | [Anthropic《How we built our multi-agent research system》](references/anthropic-multi-agent-research-system.md) | OpenAI 指南编排章节 |
 | MCP | [Anthropic《MCP 介绍》](references/anthropic-mcp-introduction.md) | modelcontextprotocol.io |
 
 **自测**：能给自己的最小 Agent 加上「历史压缩」和「错误重试」，并用一组固定测试任务对比改进前后的成功率。
@@ -112,6 +112,6 @@ mindmap
 ## 配套资源索引
 
 - **论文**：见 [papers/README.md](papers/README.md)，含阅读顺序、每篇导读与下载状态
-- **官方文档存档**：见 `references/`（4 篇 Anthropic 官方文章，配图完整，头部有原文链接与时效性标注）；对应的中文要点笔记见 `notes/`
+- **官方文档存档**：见 `references/`（6 篇 Anthropic 官方文章/文档，配图完整，头部有原文链接与时效性标注）；对应的中文要点笔记见 `notes/`
 - **课程**：DeepLearning.AI《AI Agents in LangGraph》、Hugging Face Agents Course（免费）
 - **源码**：`smolagents`（Hugging Face，几千行，最适合读源码）；进阶读 OpenHands

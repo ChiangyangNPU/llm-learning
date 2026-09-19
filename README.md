@@ -23,12 +23,16 @@ llm-learning/
 │   ├── anthropic-effective-context-engineering.md  Anthropic《Agent 上下文工程》
 │   ├── anthropic-writing-effective-tools.md        Anthropic《为 Agent 编写高效工具》
 │   ├── anthropic-mcp-introduction.md               Anthropic《MCP 协议介绍》
+│   ├── anthropic-define-success-criteria.md        Anthropic《定义成功标准并构建评测》
+│   ├── anthropic-multi-agent-research-system.md    Anthropic《多 Agent 研究系统复盘》
 │   └── assets/                                     上述文档的原始配图
 ├── notes/                           ← 我的笔记：references/ 每篇的中文要点 + 个人思考
 │   ├── building-effective-agents.md
 │   ├── effective-context-engineering.md
 │   ├── writing-effective-tools.md
-│   └── mcp-introduction.md
+│   ├── mcp-introduction.md
+│   ├── define-success-criteria.md
+│   └── multi-agent-research-system.md
 ├── evals/                           ← 阶段三评测专题的回归测试产出
 │   └── README.md                      目录约定与记录格式
 └── docs/
