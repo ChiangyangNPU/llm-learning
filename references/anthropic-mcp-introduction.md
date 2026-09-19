@@ -1,5 +1,8 @@
 # Model Context Protocol（MCP）介绍 — Anthropic 官方公告
 
+> **原文**：[anthropic.com/news/model-context-protocol](https://www.anthropic.com/news/model-context-protocol)（2024-11-25 发布）｜ **抓取存档**：2026-09-05 ｜ **阶段归属**：阶段三专题 4
+> **时效性**：⚠️ 这是发布公告。MCP 此后演进很快（传输层已改为 Streamable HTTP、规范多次迭代、新增鉴权等），协议细节以 [modelcontextprotocol.io](https://modelcontextprotocol.io) 为准，本文用于理解「它解决什么问题」。中文要点笔记：[notes/mcp-introduction.md](../notes/mcp-introduction.md)
+
 Today, we're open-sourcing the [Model Context Protocol](https://modelcontextprotocol.io) (MCP), a new standard for connecting AI assistants to the systems where data lives, including content repositories, business tools, and development environments. Its aim is to help frontier models produce better, more relevant responses.
 
 As AI assistants gain mainstream adoption, the industry has invested heavily in model capabilities, achieving rapid advances in reasoning and quality. Yet even the most sophisticated models are constrained by their isolation from data—trapped behind information silos and legacy systems. Every new data source requires its own custom implementation, making truly connected systems difficult to scale.

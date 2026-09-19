@@ -1,6 +1,6 @@
 # 阶段一：先用透一个 Agent，建立体感
 
-> 目标周期：1~2 周。核心资料：[Anthropic《Building Effective Agents》本地版](../notes/anthropic-building-effective-agents.md)、OpenAI《A Practical Guide to Building Agents》（`../papers/`）。
+> 目标周期：1~2 周。核心资料：[Anthropic《Building Effective Agents》本地存档](../references/anthropic-building-effective-agents.md)、OpenAI《A Practical Guide to Building Agents》（`../papers/`）。
 
 ## 任务清单
 
@@ -36,4 +36,4 @@
 - [ ] 能用自己的话讲清 workflow 和 agent 的区别，并各举一个适用场景
 - [ ] 能画出五种基础模式的示意流程（可用 Mermaid 画在笔记里）
 - [ ] 能说出至少 3 条「不要用 Agent」的判断依据
-- [ ] 观察记录 ≥ 3 份，写在本目录 `observations.md`（自己建）
+- [ ] 观察记录 ≥ 3 份，记录到 [observations.md](observations.md)（模板已建好，每完成一次观察复制一节往下追加）

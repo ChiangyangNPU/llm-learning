@@ -1,6 +1,6 @@
 # 阶段二：手写一个最小 Agent ★ 整条路线中最重要的一步
 
-> 目标周期：2~4 周。规则：**不使用任何 Agent 框架**，只用 LLM SDK（OpenAI / Anthropic / 智谱任选）+ Python 标准库。目标约 200 行代码。
+> 目标周期：2~4 周。规则：**不使用任何 Agent 框架**，只用 LLM SDK（OpenAI / Anthropic / 智谱任选）+ Python 标准库。目标约 200 行代码。产出统一放在 [my-agent/](my-agent/) 目录。
 
 ## 为什么要手写
 
@@ -50,4 +50,4 @@
 
 - ReAct 论文官方代码：github.com/ysymyth/ReAct（纯 prompt + 循环，和你的实现同构）
 - Hugging Face `smolagents` 源码：生产化的同款循环
-- Anthropic Cookbook 的 patterns 示例（见 notes/ 第一篇文末链接）
+- Anthropic Cookbook 的 patterns 示例（见 `../references/anthropic-building-effective-agents.md`「When and how to use frameworks」一节的 cookbook 链接）

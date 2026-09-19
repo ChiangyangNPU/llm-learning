@@ -30,12 +30,9 @@ flowchart LR
 
 ## 阶段 0：LLM 基础补课（穿插进行）
 
-**目标**：不用成为算法研究员，但要理解Transformer 在做什么、上下文窗口意味着什么，否则后面很多工程决策（上下文管理、幻觉、工具调用格式）会知其然不知其所以然。
+**目标**：不用成为算法研究员，但要理解 Transformer 在做什么、上下文窗口意味着什么，否则后面很多工程决策（上下文管理、幻觉、工具调用格式）会知其然不知其所以然。
 
-**要做的事**
-- 读 `papers/Attention-Is-All-You-Need_1706.03762.pdf`：只需理解 Self-Attention 的直觉（每个词「看」所有其他词来更新自己），数学细节可以跳过
-- 读 `papers/Chain-of-Thought_2201.11903.pdf`：理解「让模型先思考再回答」为什么有效——这是后续 ReAct / Agent 推理能力的地基
-- 动手：直接调一次 LLM API（OpenAI / Anthropic / 智谱均可），玩一遍 `messages`、`temperature`、system prompt、流式输出
+**要做的事**（详细任务清单与自测见 [stage-0-llm-basics/README.md](stage-0-llm-basics/README.md)）
 
 **自测**：能向别人解释「上下文窗口」「token」「幻觉」「temperature」这四个词。
 
@@ -45,7 +42,7 @@ flowchart LR
 
 **要做的事**
 1. 给 Agent 一个多步任务（如「把某目录的文件整理归类并写 README」），观察它如何拆解、调工具、自我纠错、何时停下来
-2. 通读 [Anthropic《Building Effective Agents》](notes/anthropic-building-effective-agents.md)（本地 Markdown 版，含全部原文配图），重点理解：
+2. 通读 [Anthropic《Building Effective Agents》](references/anthropic-building-effective-agents.md)（本地存档，含全部原文配图；中文要点笔记在 `notes/`），重点理解：
    - **Workflow**（人写死流程）与 **Agent**（模型自己决定流程）的架构区别
    - 五种基础模式：prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer
 3. 对比阅读 OpenAI 的《A Practical Guide to Building Agents》（`papers/OpenAI_A-Practical-Guide-to-Building-Agents.pdf`），看看两家公司对同一问题的表述差异
@@ -68,7 +65,7 @@ while 问题没解决:
         return response.answer
 ```
 
-**要做的事**：按 [stage-2-build-agent/README.md](stage-2-build-agent/README.md) 的分步指引实现，工具集建议：读文件、执行 shell 命令、搜索，最终让它能完成「在代码库里找所有 TODO 并汇总」。
+**要做的事**：按 [stage-2-build-agent/README.md](stage-2-build-agent/README.md) 的分步指引实现（动手前可对照 ReAct 论文——你写的循环正是它的实现，导读见 [papers/README.md](papers/README.md)），工具集建议：读文件、执行 shell 命令、搜索，最终让它能完成「在代码库里找所有 TODO 并汇总」。
 
 **自测**：能回答——工具返回报错时 Agent 怎么自我纠正？什么条件下循环该停？为什么工具返回的格式设计会影响成功率？
 
@@ -101,10 +98,12 @@ mindmap
 
 | 专题 | 本地资料 | 论文/外部 |
 |---|---|---|
-| 上下文工程 | [Anthropic《Effective Context Engineering》](notes/anthropic-effective-context-engineering.md) | — |
-| 工具设计 | [Anthropic《Writing Effective Tools》](notes/anthropic-writing-effective-tools.md) | — |
-| Agent 范式 | — | ReAct（论文导读见 `papers/README.md`）、Reflexion（PDF 已下载） |
-| MCP | [Anthropic《MCP 介绍》](notes/anthropic-mcp-introduction.md) | modelcontextprotocol.io |
+| 上下文工程 | [Anthropic《Effective Context Engineering》](references/anthropic-effective-context-engineering.md) | — |
+| 工具设计 | [Anthropic《Writing Effective Tools》](references/anthropic-writing-effective-tools.md) | — |
+| Agent 范式 | — | ReAct（阶段 2/3，导读见 `papers/README.md`）、Reflexion（PDF 已下载） |
+| 评测 | — | Anthropic 官方文档《Define success criteria and build evaluations》（链接见 stage-3） |
+| 多 Agent 编排 | — | [Anthropic《How we built our multi-agent research system》](https://www.anthropic.com/engineering/built-multi-agent-research-system)、OpenAI 指南编排章节 |
+| MCP | [Anthropic《MCP 介绍》](references/anthropic-mcp-introduction.md) | modelcontextprotocol.io |
 
 **自测**：能给自己的最小 Agent 加上「历史压缩」和「错误重试」，并用一组固定测试任务对比改进前后的成功率。
 
@@ -113,6 +112,6 @@ mindmap
 ## 配套资源索引
 
 - **论文**：见 [papers/README.md](papers/README.md)，含阅读顺序、每篇导读与下载状态
-- **官方文档本地版**：见 `notes/`（4 篇 Anthropic 官方文章，配图完整）
+- **官方文档存档**：见 `references/`（4 篇 Anthropic 官方文章，配图完整，头部有原文链接与时效性标注）；对应的中文要点笔记见 `notes/`
 - **课程**：DeepLearning.AI《AI Agents in LangGraph》、Hugging Face Agents Course（免费）
 - **源码**：`smolagents`（Hugging Face，几千行，最适合读源码）；进阶读 OpenHands

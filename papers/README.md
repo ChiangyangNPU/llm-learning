@@ -37,7 +37,7 @@ Transformer 架构的开山之作，今天所有 LLM 的地基。**重点读**�
 
 ### 3. OpenAI: A Practical Guide to Building Agents（2025）
 
-OpenAI 官方的工程指南，从产品视角讲：什么时候该上 Agent、单 Agent 与多 Agent 的编排模式、工具设计、防护栏（guardrails）。与 Anthropic 那篇（`notes/anthropic-building-effective-agents.md`）对照着读，看两家对「workflow vs agent」「何时该用框架」的共识与分歧，比单独读任何一篇收获都大。
+OpenAI 官方的工程指南，从产品视角讲：什么时候该上 Agent、单 Agent 与多 Agent 的编排模式、工具设计、防护栏（guardrails）。与 Anthropic 那篇（`../references/anthropic-building-effective-agents.md`）对照着读，看两家对「workflow vs agent」「何时该用框架」的共识与分歧，比单独读任何一篇收获都大。
 
 ### 4. ReAct: Synergizing Reasoning and Acting in Language Models（Yao et al., 2022）⚠️
 

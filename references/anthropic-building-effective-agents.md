@@ -1,5 +1,8 @@
 # Building Effective Agents（构建高效 Agent）— Anthropic 官方
 
+> **原文**：[anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2024-12-19 发布）｜ **抓取存档**：2026-09-05 ｜ **阶段归属**：阶段一
+> **时效性**：文中工具生态已变化，官方在文首加了指向 Managed Agents 的更新说明；但核心内容（workflow / agent 两分法、五种组合模式）仍然成立。中文要点笔记：[notes/building-effective-agents.md](../notes/building-effective-agents.md)
+
 _Note: Much of the tooling landscape described in this post has changed since December 2024. For our current approach, see[**how we built Claude Managed Agents**](https://www.anthropic.com/engineering/managed-agents)_ _and the[**Managed Agents documentation**. ](https://platform.claude.com/docs/en/managed-agents/overview)_  
   
 Over the past year, we've worked with dozens of teams building large language model (LLM) agents across industries. Consistently, the most successful implementations weren't using complex frameworks or specialized libraries. Instead, they were building with simple, composable patterns.
@@ -8,7 +11,7 @@ In this post, we share what we’ve learned from working with our customers and 
 
 ## What are agents?
 
-"Agent" can be defined in several ways. Some customers define agents as fully autonomous systems that operate independently over extended periods, using various tools to accomplish complex tasks. Others use the term to describe more prescriptive implementations that follow predefined workflows. At Anthropic, we categorize all these variations as **agentic systems** , but draw an important architectural distinction between **workflows** and**agents** :
+"Agent" can be defined in several ways. Some customers define agents as fully autonomous systems that operate independently over extended periods, using various tools to accomplish complex tasks. Others use the term to describe more prescriptive implementations that follow predefined workflows. At Anthropic, we categorize all these variations as **agentic systems**, but draw an important architectural distinction between **workflows** and **agents**:
 
   * **Workflows** are systems where LLMs and tools are orchestrated through predefined code paths.
   * **Agents** , on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.
@@ -34,7 +37,7 @@ There are many frameworks that make agentic systems easier to implement, includi
 
 
 
-These frameworks make it easy to get started by simplifying standard low-level tasks like calling LLMs, defining and parsing tools, and chaining calls together. However, they often create extra layers of abstraction that can obscure the underlying prompts ​​and responses, making them harder to debug. They can also make it tempting to add complexity when a simpler setup would suffice.
+These frameworks make it easy to get started by simplifying standard low-level tasks like calling LLMs, defining and parsing tools, and chaining calls together. However, they often create extra layers of abstraction that can obscure the underlying prompts and responses, making them harder to debug. They can also make it tempting to add complexity when a simpler setup would suffice.
 
 We suggest that developers start by using LLM APIs directly: many patterns can be implemented in a few lines of code. If you do use a framework, ensure you understand the underlying code. Incorrect assumptions about what's under the hood are a common source of customer error.
 
@@ -88,8 +91,8 @@ Routing classifies an input and directs it to a specialized followup task. This 
 
 LLMs can sometimes work simultaneously on a task and have their outputs aggregated programmatically. This workflow, parallelization, manifests in two key variations:
 
-  * **Sectioning** : Breaking a task into independent subtasks run in parallel.
-  * **Voting:** Running the same task multiple times to get diverse outputs.
+  * **Sectioning**: Breaking a task into independent subtasks run in parallel.
+  * **Voting**: Running the same task multiple times to get diverse outputs.
 
 
 
@@ -227,7 +230,7 @@ Our suggestions for deciding on tool formats are the following:
 
 
 
-One rule of thumb is to think about how much effort goes into human-computer interfaces (HCI), and plan to invest just as much effort in creating good _agent_ -computer interfaces (ACI). Here are some thoughts on how to do so:
+One rule of thumb is to think about how much effort goes into human-computer interfaces (HCI), and plan to invest just as much effort in creating good _agent_-computer interfaces (ACI). Here are some thoughts on how to do so:
 
   * Put yourself in the model's shoes. Is it obvious how to use this tool, based on the description and parameters, or would you need to think carefully about it? If so, then it’s probably also true for the model. A good tool definition often includes example usage, edge cases, input format requirements, and clear boundaries from other tools.
   * How can you change parameter names or descriptions to make things more obvious? Think of this as writing a great docstring for a junior developer on your team. This is especially important when using many similar tools.

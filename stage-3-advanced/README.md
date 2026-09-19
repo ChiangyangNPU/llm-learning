@@ -4,7 +4,7 @@
 
 ## 专题 1：上下文工程（Context Engineering）
 
-**核心资料**：[Anthropic《Effective Context Engineering for AI Agents》](../notes/anthropic-effective-context-engineering.md)（本地版，含配图）
+**核心资料**：[Anthropic《Effective Context Engineering for AI Agents》](../references/anthropic-effective-context-engineering.md)（本地版，含配图；中文要点见 `../notes/`）
 
 要点预告：
 - 上下文是一种**有限资源**：窗口越大不等于越好，无关信息会稀释注意力（"context rot"）
@@ -15,7 +15,7 @@
 
 ## 专题 2：工具设计与可靠性
 
-**核心资料**：[Anthropic《Writing Effective Tools for Agents》](../notes/anthropic-writing-effective-tools.md)（本地版，含配图）
+**核心资料**：[Anthropic《Writing Effective Tools for Agents》](../references/anthropic-writing-effective-tools.md)（本地版，含配图；中文要点见 `../notes/`）
 
 要点预告：
 - 工具的 description 和参数命名是给**模型**看的 API 文档，写法直接决定调用成功率
@@ -26,22 +26,23 @@
 
 ## 专题 3：评测（Evals）—— 业界公认最难也最值钱
 
-**核心资料**：论文 [Reflexion](../papers/README.md)（PDF 已下载）+ 上面积累的轨迹记录
+**核心资料**：评测方法论 [Anthropic《Define success criteria and build evaluations》](https://platform.claude.com/docs/en/test-and-evaluate/develop-evals)（官方文档）+ 论文 [Reflexion](../papers/README.md)（PDF 已下载）+ 阶段二积累的轨迹记录
 
 要点预告：
 - 任务级指标（成功率）之外，还要看**轨迹质量**：步数、无效调用次数、token 成本
 - 建一组 10~20 个固定任务的回归测试集，每次改动跑一遍
 - Reflexion 的启示：评估信息可以回流给 Agent 自我改进（Actor-Evaluator-Reflector 架构）
 
-**动手**：建 `evals/` 目录，写一个脚本批量跑测试任务并输出成功率报表。
+**动手**：在根目录 [evals/](../evals/README.md)（目录与记录约定已建好）下建 10~20 个固定测试任务，写一个批量跑任务的脚本并输出成功率报表。
 
 ## 专题 4：MCP 协议与生态
 
-**核心资料**：[Anthropic《MCP 介绍》](../notes/anthropic-mcp-introduction.md)（本地版）+ modelcontextprotocol.io 官方文档
+**核心资料**：[Anthropic《MCP 介绍》](../references/anthropic-mcp-introduction.md)（本地版）+ modelcontextprotocol.io 官方文档
 
 要点预告：
 - MCP 解决的问题：工具/数据源与 Agent 之间的 **N×M 接入问题** → 标准化协议
 - Resources / Tools / Prompts 三类原语；client-server 架构
+- 多 Agent 编排（生态与框架方向）：实战复盘见 Anthropic [《How we built our multi-agent research system》](https://www.anthropic.com/engineering/built-multi-agent-research-system)，对照 OpenAI 指南的单/多 Agent 编排章节
 - 学完可以给自己的最小 Agent 加一个 MCP client，接入现成的 MCP server（如文件系统、fetch）
 
 **动手**：用官方 Python SDK 写一个最小 MCP server（暴露 1~2 个工具），再让自己的 Agent 通过 MCP client 调用它——这一步做完，你就同时理解了协议的两端。
