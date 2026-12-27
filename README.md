@@ -58,6 +58,12 @@ llm-learning/
 - **我的笔记**（`notes/`）：对应 `references/` 每篇的中文要点笔记，是费曼复述的底稿；每篇末尾的「我的思考 / 实践记录」随学习进度持续补充。
 - 所有资料在 `papers/README.md` 和 `roadmap.md` 中都标注了「属于哪个阶段」，按需取用即可。
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ChiangyangNPU/llm-learning&type=Date&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ChiangyangNPU/llm-learning&type=Date" />
+  <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=ChiangyangNPU/llm-learning&type=Date" />
+</picture>
+
 ## 许可证
 
 本工程的原创内容（学习路线、阶段指引、笔记等）以 [MIT License](LICENSE) 发布。`papers/` 中的论文 PDF 与 `references/` 中的官方文档存档著作权归原作者/机构所有，此处仅作个人学习用途的本地存档，不适用上述许可。
